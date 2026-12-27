@@ -37,6 +37,7 @@ If there's no letter yet, run the checks on the school's figures (the defaults a
 | Alternative or private loan | `private_loan` |
 | A loan from the school itself | `institutional_loan` |
 | Federal or state work-study | `work_study` |
+| Loan with no stated type | `unspecified_loan` |
 | Anything else | `other` |
 
 Rules that matter:

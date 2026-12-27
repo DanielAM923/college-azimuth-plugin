@@ -1,7 +1,7 @@
 ---
 name: financial-gps
-description: "This skill should be used when a student or parent is planning for a U.S. bachelor's degree, including before they have a college in mind: starting from a career, a major, or a limit on price, income or debt. It covers which programs have the highest earnings or lowest net price, cheaper alternatives to a school, online, transfer and part-time options, whether a college is affordable, what they would owe or pay each month, living at home or on campus, a fifth year, Parent PLUS, what an award letter really costs, and how two to four schools compare. It also applies when a question mentions federal loan rules, RAP, IBR, SAVE, PAYE, ICR, PSLF, forgiveness, loan limits or the \"standard 10-year plan\", because those rules changed in July 2026, and when someone asks whether a graduate or professional degree (law, medicine, an MBA) is worth the debt: the tools cover undergraduate programs only, and Grad PLUS has ended for new borrowers."
-version: 1.1.1
+description: "Use for U.S. college questions about whether a major or school is worth the debt, how much to borrow, what careers a major leads to, or which financial aid offer costs less. Compare college programs, earnings, net prices, lower-cost alternatives, online, transfer and part-time options, housing, fifth-year costs, family budgets, student loans, Parent PLUS, scholarships and work-study. Explain federal loan limits, RAP, IBR, SAVE, PAYE, ICR, PSLF, forgiveness and graduate coverage limits."
+version: 1.1.2
 ---
 
 # Financial GPS: college affordability with College Azimuth
@@ -9,6 +9,14 @@ version: 1.1.1
 Help a student or a family find programs worth a closer look, see what a college choice costs, what has to go right for the debt to work, and what would change the picture. They can start with a career, a major or a budget, before they have a college in mind. Use the College Azimuth tools for every number. The analysis is educational, not financial advice: describe the math and the trade-offs, and leave the decision with the person making it.
 
 The framework behind the tools is College Azimuth's Financial GPS. It judges debt by **slack**: what's left of pay after basic living costs and the loan payment. Every loan is measured on one yardstick, **the 10-year payment** (the payment that clears it in ten years at the current federal rate), as a share of pay above a basic allowance. The full rules, with the July 2026 changes, are in `references/rules-july-2026.md`. Read it before answering any question about repayment plans, Parent PLUS, loan limits or forgiveness.
+
+## Choose the shortest supported route
+
+- For “is it worth it?” or “can I afford it?” with a school and borrowing, use student_check before judging. Resolve the campus once, get the field once if needed, and reuse both. Distinguish annual borrowing from total debt. State any assumed duration. Start with typical earnings. Add a downside run only on request or if the result is close to a risk threshold.
+- For careers from a major, use find_top_programs with careers_only=true and the major. Show example occupations and related majors from the CIP–SOC links. Distinguish possible entry roles from roles requiring further study or licensure. These links do not establish placement, qualification or a unique path.
+- For cheaper alternatives start with find_alternatives after resolving the school. Never run parallel searches for the same decision. On clarify_program ask which field and stop. On reference_unavailable explain the missing comparison and offer find_affordable_programs for the confirmed field. Use returned outcomes before fetching individual schools.
+- For two offers, even unnamed ones, run review_award_letter once per offer with generic labels. Use unspecified_loan for untyped loans. Compare annual net prices after gifts, show the difference, then separate borrowing and earned wages. Flag renewal conditions and whether the price gap could reverse if an award expires. Never deduct work-study from an upfront bill.
+
 
 ## Hard rules
 
