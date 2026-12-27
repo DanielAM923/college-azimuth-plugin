@@ -43,6 +43,10 @@ A table works when there are two to four schools:
 
 Fill it only from `compare_schools`. Keep the columns in the order the user named the schools. Follow the table with the conditional framing in `comparisons.md`, not a verdict.
 
+## Program searches
+
+Keep the tool's order and say what it is: four-year median earnings in the field, or annual school net price. A short table works: school and state, median earnings four years out, how many graduates that covers, annual school net price, median program debt. Then say what the list can't show: the price is a historical school estimate, not an offer, and schools with missing data are left out. End with one next step, such as checking one school at an amount they'd borrow.
+
 ## Links
 
 - Each check returns a `site_tool_url` (collegeazimuth.com's Financial GPS tool for that school). Offer it when the user wants to try different amounts or scenarios: the site has the sliders, and it runs the same rules.

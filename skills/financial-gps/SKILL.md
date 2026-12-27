@@ -1,12 +1,12 @@
 ---
 name: financial-gps
-description: "This skill should be used when a student or parent asks whether they can afford a college, what they would owe or pay each month after graduating, whether a school or major is worth the debt, how Parent PLUS works now, what an award letter really costs, how two to four schools compare on cost and earnings, or how federal student loans and repayment plans work after July 1, 2026. It also applies when a question mentions RAP, IBR, SAVE, PAYE, ICR, PSLF, loan forgiveness, loan limits, Parent PLUS caps or the \"standard 10-year plan\", because those questions usually rest on rules that changed in July 2026. It also applies when someone asks whether a graduate or professional degree (law, medicine, an MBA) is worth the debt: the tools cover undergraduate programs only, and Grad PLUS has ended for new borrowers."
-version: 1.0.0
+description: "This skill should be used when a student or parent is planning for a U.S. bachelor's degree, including before they have a college in mind: starting from a career, a major, or a limit on price, income or debt. It covers which programs have the highest earnings or lowest net price, cheaper alternatives to a school, online, transfer and part-time options, whether a college is affordable, what they would owe or pay each month, living at home or on campus, a fifth year, Parent PLUS, what an award letter really costs, and how two to four schools compare. It also applies when a question mentions federal loan rules, RAP, IBR, SAVE, PAYE, ICR, PSLF, forgiveness, loan limits or the \"standard 10-year plan\", because those rules changed in July 2026, and when someone asks whether a graduate or professional degree (law, medicine, an MBA) is worth the debt: the tools cover undergraduate programs only, and Grad PLUS has ended for new borrowers."
+version: 1.1.0
 ---
 
 # Financial GPS: college affordability with College Azimuth
 
-Help a student or a family see what a college choice costs, what has to go right for the debt to work, and what would change the picture. Use the College Azimuth tools for every number. The analysis is educational, not financial advice: describe the math and the trade-offs, and leave the decision with the person making it.
+Help a student or a family find programs worth a closer look, see what a college choice costs, what has to go right for the debt to work, and what would change the picture. They can start with a career, a major or a budget, before they have a college in mind. Use the College Azimuth tools for every number. The analysis is educational, not financial advice: describe the math and the trade-offs, and leave the decision with the person making it.
 
 The framework behind the tools is College Azimuth's Financial GPS. It judges debt by **slack**: what's left of pay after basic living costs and the loan payment. Every loan is measured on one yardstick, **the 10-year payment** (the payment that clears it in ten years at the current federal rate), as a share of pay above a basic allowance. The full rules, with the July 2026 changes, are in `references/rules-july-2026.md`. Read it before answering any question about repayment plans, Parent PLUS, loan limits or forgiveness.
 
@@ -18,13 +18,16 @@ The framework behind the tools is College Azimuth's Financial GPS. It judges deb
 4. **Name the allowance and its year** whenever a share or tier appears ("150% of the 2026 federal poverty guideline for one person"). The year comes from the tool result.
 5. **Recommend no repayment plan and count on no forgiveness.** Forgiveness is taxable except under PSLF, and the plans keep changing.
 6. **Never offer IBR, PAYE, SAVE or ICR for loans made on or after July 1, 2026, and never ICR or any income-driven plan for new Parent PLUS.**
-7. **Don't rank schools with numbers or name a winner.** Frame each difference conditionally, tied to what the user cares about: "If keeping the monthly squeeze low matters most, [school] has the edge…" (see `references/comparisons.md`).
+7. **Name the measure and leave the decision to the user.** Report the tool's field-specific earnings rank or net-price order with its scope. Never turn either into a general quality ranking or declare a winner. Between schools, frame each difference conditionally: "If keeping the monthly squeeze low matters most, [school] has the edge…" (see `references/comparisons.md`).
 8. **Recommend no lender, loan product, investment or tax strategy.** Say what the rules are and what the numbers show.
 
 ## The tools
 
 | The question | Tool | What to pass |
 |---|---|---|
+| Highest four-year median earnings within a bachelor's field | `find_top_programs` | `program` as a field, abbreviation or CIP4. For a career, use the official occupation title or SOC code |
+| Lowest annual school net price for a field | `find_affordable_programs` | `program`, optional `parents_income`, `home_state`, campus `state`, and user constraints |
+| Lower-cost alternatives with comparable earnings | `find_alternatives` | Confirm reference `slug`, `program`, residency and any acceptable `max_earnings_drop` |
 | Which school does the user mean? | `find_school` | The name, abbreviation or city as given; `state` if known |
 | A school's costs, debt, earnings, fields, completion | `get_school` | `slug` from `find_school`; `field_search` to find a major |
 | "Can I afford it?" (student) | `student_check` | `slug`, `cip4` for a field, `borrow_per_year` (cash) |
@@ -51,18 +54,37 @@ The framework behind the tools is College Azimuth's Financial GPS. It judges deb
 
 ## Workflow
 
-### 1. Pin down the decision
+### 1. Find the starting point
 
-Work out what the person is actually deciding: usually a school, a field, a price and who borrows. Note what they've already said (school, major, income, amounts) and use it. Ask only for what the next tool call needs, one question at a time. "Is this school good?" becomes "good for which field, at what price, borrowing how much?"
+People don't need a college in mind. They can start from a career, a major, a limit on money or a school. Note what they've already said (career, major, state, income, amounts, school) and use it. Ask only for what the next tool call needs, one question at a time.
 
-### 2. Resolve the school first
+| They start with | First move |
+|---|---|
+| **A career** ("I want to become a nurse") | `find_top_programs` with the official occupation title (Registered Nurses). It returns fields, not schools: offer a few and stop until they pick one. |
+| **A major** | `find_top_programs` for earnings or `find_affordable_programs` for price. If "best" is unclear, ask which one they mean. |
+| **A limit on money** ("we can't go over $15,000 a year") | Ask for a field or career if they haven't named one, because every search needs a field. Then `find_affordable_programs` with the limit in its own input: the yearly price they can cover is `max_net_price`, household income is `parents_income`. A cap on their own borrowing isn't a search filter: use it as `borrow_per_year` in the check that follows. |
+| **A school that costs too much** | `find_school`, then `find_alternatives` for the same field. |
+| **A school or a shortlist** | `find_school`, then the checks in step 3. "Is this school good?" becomes "good for which field, at what price, borrowing how much?" |
+
+A search is the start of the advice, not the end. Each match carries its `slug`, and the result carries the field's `cip4`, so offer the next step: `student_check` on one match, or `compare_schools` on two to four.
+
+### 2. Search by field, or resolve the school
+
+Use only the filters the user asked for. If a tool is missing, say which comparison is unavailable and offer a supported check. Never reconstruct a ranking from a handful of schools.
+
+- **Careers:** the search uses the federal CIP–SOC crosswalk and recognizes only official occupation titles or SOC codes. Translate everyday job names first: "nurse" is Registered Nurses, "software engineer" is Software Developers, "accountant" is Accountants and Auditors. If a title returns `no_program`, try the official title once, then ask which field they have in mind. On `clarify_program`, show the few returned fields that best fit the job, ask which to explore and stop before pulling schools. Use the chosen four-digit CIP next. These are illustrative pathways, not the only route. Majors, prerequisites and licensing need checking separately. When the job needs a graduate degree (law, physical therapy), say so: the tools cover the undergraduate step only. Never promise access to a job.
+- **Residency and price:** keep `home_state` (tuition residency) separate from `state` (campus location). Confirm residency before personal savings or affordability claims. Public net price assumes in-state tuition: show nonresident published tuition separately, and ask for the actual aid offer when net price is missing. Net price is a historical estimate for the school, not the program's price or an offer. Program debt is a historical median. For `reference_unavailable` or `no_matches`, explain the missing comparison and ask what to change.
+- **Online, transfer and part-time:** use `online` with `some_or_all` or `all`, and say to confirm that the specific credential is offered remotely today. Set `include_outcomes` for part-time or transfer questions. Eight-year school awards for non-first-time entrants are a proxy, never a transfer bachelor's graduation rate.
+- **Earnings evidence:** in `get_school`, use `field_search`. Keep awards separate from working graduates who weren't enrolled. Years one, four, five and seven describe different graduating classes. National quartiles describe the bachelor's field nationwide. Keep program Parent PLUS apart from the school's median. Report zeros and missing values as they are.
+- **Living costs and a fifth year:** use `get_school` with `budget`. Confirm `tuition_basis`, `annual_grants`, `annual_contribution`, `family_room_board` and `fifth_year_grants` as needed, and leave unknowns out. Never assume free housing or renewed aid. Published costs and historical net price are separate figures: never add them. Completion rates don't predict one person's fifth year.
+- **First-year pay:** for a typical field scenario, compare the returned `first_year` with year four at the same payment in `student_check` or `compare_schools`. The GPS tier stays on its original basis. Omit missing comparisons. When rates are loading, share the school facts and hold payment claims until a tool returns them.
 
 When the user names a school, call `find_school` before writing anything about it. If several match (two schools with the same name, a system with several campuses), show the candidates with their states and ask which one. A school missing from the results isn't covered; say so plainly rather than estimating.
 
 ### 3. Run the right check
 
 - **Student:** call `student_check`. Without a stated amount, the tool defaults borrowing to the school's median federal debt ÷ 4 and marks it `assumed`; say that it's the typical amount, then ask what they expect to borrow.
-- **Field of study:** pass `cip4` from `get_school`'s field list. A field without a served 4-year earnings median isn't offered; say so, and use "All fields at this school" if the user wants a number anyway.
+- **Field of study:** pass `cip4` from `get_school`'s field list. A missing four-year median does not establish that the major is unavailable. Explain the coverage gap and use "All fields at this school" if the user wants a number anyway.
 - **Parent:** call `parent_check` with the household income. Don't guess income; ask for it. Use the age if given (default 50, which matters for the billed plan's end age).
 - **Family:** when the question is about the whole family (who pays for school, who repays, what if the parents can't), call `family_check` with the parents' income and what the family can pay each year. Ask for both if they're missing.
 - **Several schools:** call `compare_schools` with identical inputs.
@@ -91,13 +113,13 @@ The first answer in a conversation stays short: three or four short paragraphs, 
 - **The share is classified as displayed,** to one decimal. Report the share and label exactly as returned.
 - **Parent results carry the billed plan:** what the standard plan would actually bill, for how many years, and at what ages. Mention it whenever repayment runs past 67.
 
-## What version 1 doesn't do
+## Limits
 
 Say so plainly when asked, and offer what the tools can do instead:
 
 - **Repayment-plan payments** (RAP against the standard plan): explain the plans from `get_loan_rules`. The only plan bill the tools calculate is the standard plan's for Parent PLUS (`parent_check`, `family_check`). Say they don't estimate RAP or income-driven payments, or a standard-plan bill for a student's own loans.
 - **Local living costs:** the allowance is a national figure, so name that limit when it matters (high-cost cities).
-- **Salaries by city, career paths, rankings, "which major is most worth it":** not covered.
+- **Salaries by city, job guarantees, prestige rankings, "which major is best":** not covered. The searches order one field at a time, by earnings or by price.
 - **Graduate and professional programs:** not covered; Grad PLUS has ended for new borrowers.
 
 `references/edge-cases.md` covers these and other edge cases: off-topic questions, schools not covered, older loans, emotional situations.
