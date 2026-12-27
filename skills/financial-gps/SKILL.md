@@ -1,7 +1,7 @@
 ---
 name: financial-gps
 description: "This skill should be used when a student or parent is planning for a U.S. bachelor's degree, including before they have a college in mind: starting from a career, a major, or a limit on price, income or debt. It covers which programs have the highest earnings or lowest net price, cheaper alternatives to a school, online, transfer and part-time options, whether a college is affordable, what they would owe or pay each month, living at home or on campus, a fifth year, Parent PLUS, what an award letter really costs, and how two to four schools compare. It also applies when a question mentions federal loan rules, RAP, IBR, SAVE, PAYE, ICR, PSLF, forgiveness, loan limits or the \"standard 10-year plan\", because those rules changed in July 2026, and when someone asks whether a graduate or professional degree (law, medicine, an MBA) is worth the debt: the tools cover undergraduate programs only, and Grad PLUS has ended for new borrowers."
-version: 1.1.0
+version: 1.1.1
 ---
 
 # Financial GPS: college affordability with College Azimuth

@@ -21,7 +21,7 @@ One difference: for Parent PLUS, Claude assumes payments are put off until six m
 
 ## What's in it
 
-- **A connector** to College Azimuth's server at `https://mcp.collegeazimuth.com/mcp`. It has eleven read-only tools:
+- **A connector** to [College Azimuth's server](https://mcp.collegeazimuth.com/mcp). It has eleven read-only tools:
 
   | Tool | What it does |
   |---|---|
@@ -59,24 +59,13 @@ Ask in your own words. For example:
 - "What's RAP, and how is it different from IBR?"
 - "Can my mom put a new Parent PLUS loan on an income-driven plan?"
 
-On claude.ai and in Cowork, connect the College Azimuth connector from the plugin's Connectors tab after adding the plugin. In Claude Code, install it with:
-
-```
-/plugin install college-azimuth --marketplace DanielAM923/college-azimuth-plugin
-```
-
-On Claude Code versions before 2.1.275, add the marketplace first, then install:
-
-```
-/plugin marketplace add DanielAM923/college-azimuth-plugin
-/plugin install college-azimuth@college-azimuth
-```
+On claude.ai and in Cowork, connect the College Azimuth connector from the plugin's Connectors tab after adding the plugin. In Claude Code, add it from Claude's plugin directory.
 
 The connector connects when the plugin loads. No account or sign-in is needed.
 
 ## What data it sends, and where
 
-- When Claude calls a tool, the tool's inputs go to College Azimuth's server at `mcp.collegeazimuth.com`. Inputs include a school, a field or career, your home state, a budget, borrowing amounts, grants and living costs, household income, an age, or award-letter lines you share.
+- When Claude calls a tool, the tool's inputs go to [College Azimuth's server](https://mcp.collegeazimuth.com/mcp). Inputs include a school, a field or career, your home state, a budget, borrowing amounts, grants and living costs, household income, an age, or award-letter lines you share.
 - The server reads College Azimuth's own data API to get the school's figures, computes the results, and returns them to Claude.
 - Nothing you send is stored. The server doesn't log tool inputs such as incomes, ages or amounts.
 - Its logs keep only the tool name, the school, whether the call worked and how long it took, for 30 days.

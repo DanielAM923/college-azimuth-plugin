@@ -49,7 +49,7 @@ Keep the tool's order and say what it is: four-year median earnings in the field
 
 ## Links
 
-- Each check returns a `site_tool_url` (collegeazimuth.com's Financial GPS tool for that school). Offer it when the user wants to try different amounts or scenarios: the site has the sliders, and it runs the same rules.
+- Each check returns a `site_tool_url` (the Financial GPS tool for that school on College Azimuth's site). Offer it when the user wants to try different amounts or scenarios: the site has the sliders, and it runs the same rules.
 - `find_school` returns each school's page URL. Use it when the user wants more about the school.
 - Link to no other site for figures.
 

@@ -1,6 +1,6 @@
 # The Financial GPS framework and the federal loan rules since July 1, 2026
 
-**Rules last checked:** September 26, 2026, against P.L. 119-21, the Department of Education's final rule (91 FR 23768), 34 CFR 685 and studentaid.gov. If today is past a date in "Dates that change things" below, call `get_loan_rules` and trust its result over this file.
+**Rules last checked:** September 26, 2026, against P.L. 119-21, the Department of Education's final rule (91 FR 23768), 34 CFR 685 and the Federal Student Aid website. If today is past a date in "Dates that change things" below, call `get_loan_rules` and trust its result over this file.
 
 Rates, fees, the poverty guideline and its year change every year. They are not in this file on purpose: read them from `get_loan_rules` or from the check results, and name the year.
 
@@ -38,10 +38,8 @@ Two details the tools handle, worth knowing when explaining results:
 
 ## The allowance (basic living costs)
 
-```
-Students: share = (10-year payment × 12) ÷ (earnings − 150% of the poverty guideline for one person)
-Parents:  share = (10-year payment × 12) ÷ (household income − 200% of the guideline for a household of three)
-```
+- **Students:** share = (10-year payment × 12) ÷ (earnings − 150% of the poverty guideline for one person)
+- **Parents:** share = (10-year payment × 12) ÷ (household income − 200% of the guideline for a household of three)
 
 - The tools return the allowance and **its year**. Name the year whenever a share appears.
 - The allowance is a national figure. It doesn't know that rent in San Francisco is triple Indianapolis's; say so when it matters.
