@@ -59,6 +59,12 @@ Ask in your own words. For example:
 - "What's RAP, and how is it different from IBR?"
 - "Can my mom put a new Parent PLUS loan on an income-driven plan?"
 
+## Explore programs on the web
+
+Start with the rankings for [nursing](https://collegeazimuth.com/rankings/best-nursing-colleges/), [engineering](https://collegeazimuth.com/rankings/best-engineering-colleges/) or [computer science](https://collegeazimuth.com/rankings/best-computer-science-colleges/). Pick two schools and [compare colleges side by side](https://collegeazimuth.com/compare/). Then ask the plugin how much you would owe each month at each school using your actual aid offers.
+
+## Connect the plugin
+
 On claude.ai and in Cowork, connect the College Azimuth connector from the plugin's Connectors tab after adding the plugin. In Claude Code, add it from Claude's plugin directory.
 
 The connector connects when the plugin loads. No account or sign-in is needed.
